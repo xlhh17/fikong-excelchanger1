@@ -1,0 +1,5 @@
+~$*.xlsx
+转换结果_*.xlsx
+*-测试.xlsx
+.DS_Store
+Thumbs.db

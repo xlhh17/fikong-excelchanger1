@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel 表格格式转换工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">AI Excel Converter</p>
+          <h1>Excel 表格格式转换工具</h1>
+        </div>
+        <span class="status-pill" id="readyState">等待上传</span>
+      </div>
+
+      <div class="drop-zone" id="dropZone">
+        <div class="sheet-mark">XLSX</div>
+        <div>
+          <h2>上传原始表格和参考模板，自动生成目标格式</h2>
+          <p>支持 .xlsx；每次选择一个原始表格，系统按参考模板生成独立的目标格式文件。</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary-action" id="sourceBtn">上传原始表格文件</button>
+        <button type="button" id="templateBtn">上传参考表格模板文件</button>
+        <button type="button" id="downloadBtn" disabled>下载转换后的表格文件</button>
+      </div>
+
+      <input type="file" id="sourceInput" accept=".xlsx" hidden>
+      <input type="file" id="templateInput" accept=".xlsx" hidden>
+
+      <div class="progress-panel" aria-live="polite">
+        <div class="step done">
+          <span>1</span>
+          <p id="sourceInfo">未选择原始表格</p>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <p id="templateInfo">未选择参考模板</p>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <p id="resultInfo">等待转换</p>
+        </div>
+      </div>
+
+      <section class="preview-area">
+        <div class="preview-title">
+          <h2>字段映射预览</h2>
+          <p id="summaryText">上传文件后显示自动匹配结果。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>模板字段</th>
+                <th>来源字段 / 规则</th>
+                <th>置信度</th>
+              </tr>
+            </thead>
+            <tbody id="mappingBody">
+              <tr>
+                <td colspan="3" class="empty">暂无映射结果</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
